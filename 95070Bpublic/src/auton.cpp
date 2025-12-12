@@ -789,7 +789,6 @@ void auton5()
     idkwhattocallthis(inchestodegrees(-21));
 }
 
-
 void auton6()
 {
     drivePID(inchestodegrees(19.5));
