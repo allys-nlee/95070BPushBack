@@ -229,7 +229,7 @@ void pushPID(double targetdegrees, double drivekp = 0.5, double driveki = 0.25, 
     BL.stop(brake);
 }
 
-void thatonethingsheldonwants(double targetdegrees, double drivekp = 0.3, double driveki = 0.12, double drivekd = 0.5)
+void idkwhattocallthis(double targetdegrees, double drivekp = 0.3, double driveki = 0.12, double drivekd = 0.5)
 {
     tracking.setPosition(0, degrees);
     double error = targetdegrees;
@@ -624,7 +624,7 @@ void turnpushPID(double turndegrees, double turnkp = 2.6, double turnki = 0.035,
     currentdeg = Inertial.rotation(degrees);
     printf("final %f\n", currentdeg);
 }
-// AH. ah. ahhh~~~
+
 // inchestodegrees code for drivePID
 double inchestodegrees(double inches)
 {
@@ -669,51 +669,6 @@ void hardstop()
     MR.stop(brake);
     BR.stop(brake);
     BL.stop(brake);
-}
-
-void tsfpmo()
-{
-    FL.spin(vex::reverse, 9000, voltageUnits::mV);
-    ML.spin(vex::reverse, 9000, voltageUnits::mV);
-    BL.spin(vex::reverse, 9000, voltageUnits::mV);
-    FR.spin(vex::reverse, 9000, voltageUnits::mV);
-    MR.spin(vex::reverse, 9000, voltageUnits::mV);
-    BR.spin(vex::reverse, 9000, voltageUnits::mV);
-    vex::task::sleep(500);
-    hardstop();
-}
-
-void sheldonisapoo()
-{
-    intake.spin(vex::forward, 10000, voltageUnits::mV);
-    outake.spin(vex::reverse, 1000, voltageUnits::mV);
-    vex::task::sleep(1100);
-    intake.stop(brake);
-    outake.stop(brake);
-}
-
-void sheldonisaskillspoo()
-{
-    FL.spin(vex::forward, 6000, voltageUnits::mV);
-    ML.spin(vex::forward, 6000, voltageUnits::mV);
-    BL.spin(vex::forward, 6000, voltageUnits::mV);
-    FR.spin(vex::forward, 6000, voltageUnits::mV);
-    MR.spin(vex::forward, 6000, voltageUnits::mV);
-    BR.spin(vex::forward, 6000, voltageUnits::mV);
-    vex::task::sleep(1300);
-    hardstop();
-}
-
-void sheldonisverytall()
-{
-    FL.spin(vex::forward, 7000, voltageUnits::mV);
-    ML.spin(vex::forward, 7000, voltageUnits::mV);
-    BL.spin(vex::forward, 7000, voltageUnits::mV);
-    FR.spin(vex::forward, 7000, voltageUnits::mV);
-    MR.spin(vex::forward, 7000, voltageUnits::mV);
-    BR.spin(vex::forward, 7000, voltageUnits::mV);
-    vex::task::sleep(500);
-    hardstop();
 }
 
 void fakeantijam()
@@ -777,7 +732,7 @@ void auton2()
 void auton3()
 {
     intake.spin(vex::forward, 11000, voltageUnits::mV);
-    thatonethingsheldonwants(inchestodegrees(30.0));
+    idkwhattocallthis(inchestodegrees(30.0));
     turnPID(-115.0);
     drivePID(inchestodegrees(-10.0));
     outake.spin(vex::forward, 11000, voltageUnits::mV);
@@ -785,7 +740,7 @@ void auton3()
     outake.stop(brake);
     intake.stop(brake);
     turnPID(10);
-    thatonethingsheldonwants(inchestodegrees(40.25));
+    idkwhattocallthis(inchestodegrees(40.25));
     mlm.set(true);
     intaking();
     turnPID(-57.0);
@@ -799,7 +754,7 @@ void auton3()
 void auton4()
 {
     intaking();
-    thatonethingsheldonwants(inchestodegrees(26));
+    idkwhattocallthis(inchestodegrees(26));
     turnPID(-105);
     drivePID(inchestodegrees(29.0));
     intakeStop();
@@ -812,13 +767,13 @@ void auton4()
     turnPID(-45);
     drivePID(inchestodegrees(-13));
     turnPID(45);
-    thatonethingsheldonwants(inchestodegrees(-24));
+    idkwhattocallthis(inchestodegrees(-24));
 }
 
 void auton5()
 {
     intaking();
-    thatonethingsheldonwants(inchestodegrees(28));
+    idkwhattocallthis(inchestodegrees(28));
     turnPID(105);
     drivePID(inchestodegrees(28.5));
     intakeStop();
@@ -831,7 +786,7 @@ void auton5()
     turnPID(-45);
     drivePID(inchestodegrees(-13));
     turnPID(45);
-    thatonethingsheldonwants(inchestodegrees(-21));
+    idkwhattocallthis(inchestodegrees(-21));
 }
 
 
@@ -840,71 +795,3 @@ void auton6()
     drivePID(inchestodegrees(19.5));
     //turnPID(54);
 }
-
-// void auton3(){
-//     //go to first loader
-//     skillsdrivePID(inchestodegrees(31.5)); //31.5
-//     turnPID(88.5);
-//     mlm.set(true);
-//     wait(500, msec);
-
-//     //get blocks
-//     intaking();
-//     drivePID(inchestodegrees(8.67));
-//     wait(500, msec);
-//     sheldonisverytall();
-//     wait(2000, msec);
-//     intakeStop();
-
-//     //score on first goal
-//     thatonethingsheldonwants(inchestodegrees(-30));
-//     directscoring();
-//     mlm.set(false);
-//     wait(2000, msec);
-//     fakeantijam();
-//     wait(1000, msec);
-//     intakeStop();
-
-//     //travel to other loader
-//     drivePID(inchestodegrees(13));
-//     turnPID(88); //90 or 89
-//     wait(500, msec);
-//     skillsdrivePID(inchestodegrees(99.0));
-//     wait(500, msec);
-//     turnPID(-89);
-
-//     //align to goal
-//     slowdrivePID(inchestodegrees(-18));
-//     directscoring();
-//     wait(2000, msec);
-//     intakeStop();
-
-//     //get blocks
-//     mlm.set(true);
-//     intaking();
-//     skillsdrivePID(inchestodegrees(34));
-//     wait(1500, msec);
-//     sheldonisverytall();
-//     wait(2500, msec);
-//     intakeStop();
-//     turnPID(4.67);
-
-//     //score on second goal
-//     skillsdrivePID(inchestodegrees(-32));
-//     drivePID(inchestodegrees(-7));
-//     directscoring();
-//     mlm.set(false);
-//     wait(2000, msec);
-//     fakeantijam();
-//     wait(3000, msec);
-//     intakeStop();
-
-//     //park.
-//     drivePID(inchestodegrees(14));
-//     turnPID(-60);
-//     drivePID(inchestodegrees(33.0));
-//     turnPID(-26);
-//     outtake();
-//     skillsdrivePID(inchestodegrees(38.6));
-//     //sheldonisaskillspoo();
-//     }
